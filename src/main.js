@@ -24,11 +24,16 @@ function formSubmit(event) {
   q = event.target.elements['search-text'].value.toLowerCase().trim();
 
   if (q === '') {
-    alert('Please fill in all required fields');
+    hideLoader();
+    iziToast.warning({
+      message: 'Please fill in all required fields',
+    });
+    return;
   } else {
     getImagesByQuery(q)
-      .then(res => {
-        if (res.data.hits.length === 0) {
+      .then(data => {
+        // console.log(data);
+        if (data.length === 0) {
           hideLoader();
           clearGallery();
           input.value = '';
@@ -39,11 +44,19 @@ function formSubmit(event) {
           });
         } else {
           hideLoader();
-          createGallery(res.data.hits);
+          createGallery(data);
           input.value = '';
         }
         // console.log(res.data);
       })
-      .catch(console.error());
+      .catch(error => {
+        hideLoader();
+        clearGallery();
+        iziToast.error({
+          // title: 'X',
+          message: `Sorry, ${error}!`,
+          // color: 'red',
+        });
+      });
   }
 }

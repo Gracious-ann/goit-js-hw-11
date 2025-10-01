@@ -3,8 +3,13 @@ import SimpleLightbox from 'simplelightbox';
 // Додатковий імпорт стилів
 import 'simplelightbox/dist/simple-lightbox.min.css';
 
+let gallery;
+const loader = document.querySelector('.loader');
+
+const list = document.querySelector('.gallery');
+
 export function createGallery(images) {
-  const list = document.querySelector('.gallery');
+  // const list = document.querySelector('.gallery');
 
   const itemGallery = images
     .map(
@@ -39,32 +44,35 @@ export function createGallery(images) {
   //   list.insertAdjacentHTML('beforeend', itemGallery);
   list.innerHTML = itemGallery;
 
-  let gallery = new SimpleLightbox('.gallery a', {
-    captions: true,
-    captionsData: 'alt',
-    captionDelay: 250,
-    captionPosition: 'bottom',
-  });
+  if (!gallery) {
+    gallery = new SimpleLightbox('.gallery a', {
+      captions: true,
+      captionsData: 'alt',
+      captionDelay: 250,
+      captionPosition: 'bottom',
+    });
 
-  gallery.on('show.simplelightbox', function (event) {
-    console.log(`Open: ${event.target.querySelector('img').alt}`);
-  });
-
-  gallery.refresh();
+    gallery.on('show.simplelightbox', function (event) {
+      console.log(`Open: ${event.target.querySelector('img').alt}`);
+    });
+  } else {
+    // console.log('mmm');
+    gallery.refresh();
+  }
 }
 
 export function clearGallery() {
-  const list = document.querySelector('.gallery');
+  // const list = document.querySelector('.gallery');
   list.innerHTML = '';
 }
 
 export function showLoader() {
-    const loader = document.querySelector('.loader');
-     
+  // const loader = document.querySelector('.loader');
+
   loader.classList.remove('hidden');
 }
 
 export function hideLoader() {
-  const loader = document.querySelector('.loader');
+  // const loader = document.querySelector('.loader');
   loader.classList.add('hidden');
 }

@@ -1,7 +1,5 @@
 import axios from 'axios';
 
-
-
 export function getImagesByQuery(query) {
   const API_KEY = '52541066-61f39c635ccb9e2a2a197a680';
 
@@ -13,5 +11,12 @@ export function getImagesByQuery(query) {
       orientation: 'horizontal',
       safesearch: 'true',
     },
-  });
+  })
+    .then(res => {
+      return res.data.hits;
+    })
+    .catch(error => {
+      console.error(error);
+      throw error;
+    });
 }
